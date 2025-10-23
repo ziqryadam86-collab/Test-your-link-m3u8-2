@@ -1,0 +1,43 @@
+# HLS Test Player
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HLS Test Player</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            text-align: center;
+            margin-top: 50px;
+        }
+        video {
+            width: 80%;
+            max-width: 600px;
+            margin: 20px 0;
+        }
+    </style>
+</head>
+<body>
+    <h1>HLS Test Player</h1>
+    <input type="text" id="m3u8Url" placeholder="Enter m3u8 URL" />
+    <button id="loadBtn">Load Stream</button>
+    <br>
+    <video id="videoPlayer" controls>
+        <source id="videoSource" src="" type="application/x-mpegURL">
+        Your browser does not support the video tag.
+    </video>
+
+    <script>
+        document.getElementById('loadBtn').addEventListener('click', function() {
+            var url = document.getElementById('m3u8Url').value;
+            var video = document.getElementById('videoPlayer');
+            var source = document.getElementById('videoSource');
+            source.src = url;
+            video.load();
+            video.play();
+        });
+    </script>
+</body>
+</html>
